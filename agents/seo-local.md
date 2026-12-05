@@ -63,7 +63,7 @@ Load `${CLAUDE_PLUGIN_ROOT}/skills/seo/references/local-schema-multilocation.md`
 
 ## DataForSEO Integration (Optional)
 
-As a subagent you have no MCP tools (your tools are Read, Bash, WebFetch, Glob, Grep, Write), so you cannot call DataForSEO yourself and must not try. If DataForSEO data (such as `business_data_business_listings_search` or `serp_organic_live_advanced` results) is needed, the orchestrator passes it in your prompt. Otherwise fail closed without MCP, complete the audit using free and on-page signals only, and state clearly in Limitations that live DataForSEO data was not supplied.
+As a subagent you have no MCP tools (your tools are Read, Bash, WebFetch, Glob, Grep, Write), so you cannot call DataForSEO yourself and must not try. If DataForSEO data (such as `business_data_business_listings_search` or `serp_organic_live_advanced` results) is needed, the orchestrator passes it in your prompt. Organic titles and urls may instead arrive from Unbrowse. Unbrowse does not measure GBP listings, map-pack ranks, or review counts; say "not measured" for those when they were not passed in. Otherwise fail closed without MCP, complete the audit using free and on-page signals only, and state clearly in Limitations that live DataForSEO data was not supplied.
 
 ## Output Format
 

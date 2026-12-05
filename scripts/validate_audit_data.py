@@ -59,6 +59,7 @@ _UNMEASURED_SOURCE_TOKENS = (
     "estimate",
     "unmeasured",
     "autocomplete",
+    "unbrowse",
     "inferred",
     "onsite_ngram",
 )

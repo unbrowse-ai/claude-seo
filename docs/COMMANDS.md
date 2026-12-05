@@ -616,9 +616,26 @@ Full-site crawling and URL discovery via Firecrawl MCP (extension).
 
 ---
 
+### `/seo unbrowse [command] <keyword>`
+
+Google organic results, People Also Ask, AI Overview text, autocomplete, and Bing organic results from a local Unbrowse node (extension). Search volume, keyword difficulty, CPC, and backlinks are not measured.
+
+**Prerequisites:** Unbrowse node running (`npm install -g unbrowse`, then `unbrowse start`) and `./extensions/unbrowse/install.sh`.
+
+```
+/seo unbrowse serp <keyword>            # Google organic titles, urls, snippets, People Also Ask, AI Overview text
+/seo unbrowse autocomplete <seed>       # Google autocomplete suggestions
+/seo unbrowse bing <keyword>            # Bing organic titles, urls, snippets
+/seo unbrowse check                     # Local node answers /v1/whoami
+```
+
+`SEO_SERP_PROVIDER=dataforseo` keeps SERP text on DataForSEO. With only Unbrowse, volume, difficulty, CPC, and backlinks stay null and are reported as "not measured".
+
+---
+
 ### `/seo dataforseo [command]`
 
-Live SEO data via DataForSEO MCP server (extension). 23 data commands across 9 API modules, plus cost-tracking commands.
+Live SEO metrics via DataForSEO MCP server (extension). 23 data commands across 9 API modules, plus cost-tracking commands. SERP text prefers `/seo unbrowse` when that node is connected, unless `SEO_SERP_PROVIDER=dataforseo`.
 
 **Prerequisites:** DataForSEO extension installed (`./extensions/dataforseo/install.sh`)
 
@@ -818,7 +835,8 @@ Uncapped, sitemap-complete crawl of a Shopify store you administer, signed with 
 | `/seo competitor-pages [url\|generate]` | Competitor comparison pages |
 | `/seo flow [stage] [url\|topic]` | FLOW framework prompts |
 | `/seo google [command] [url]` | Google SEO APIs (GSC, PSI, CrUX, GA4) |
-| `/seo dataforseo [command]` | Live SEO data (extension) |
+| `/seo dataforseo [command]` | Live SEO metrics (extension). SERP text prefers Unbrowse when that node is connected |
+| `/seo unbrowse [command] <keyword>` | Google/Bing result text, People Also Ask, AI Overview text, autocomplete (extension) |
 | `/seo image-gen [use-case] <desc>` | AI image generation (extension) |
 | `/seo firecrawl [command] <url>` | Full-site crawling (extension) |
 | `/seo ahrefs [command] <url>` | Backlinks, organic keywords, and content data via the official Ahrefs MCP (extension) |

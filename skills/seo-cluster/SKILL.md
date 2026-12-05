@@ -109,10 +109,16 @@ the full algorithm.
 - Only cross-check group boundary keywords
 - Skip pairs where both are long-tail variants of the same head term (assume same cluster)
 
-**DataForSEO integration:** If DataForSEO MCP is available, use `serp_organic_live_advanced`
-instead of WebSearch for SERP data. Run `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run dataforseo_costs.py check serp_organic_live_advanced --count N`
-before each batch. If `"status": "needs_approval"`, show cost estimate and ask user.
-If `"status": "blocked"`, fall back to WebSearch.
+**SERP source:** When Unbrowse is connected and `SEO_SERP_PROVIDER` is not `dataforseo`,
+use `/seo unbrowse serp` for top-10 titles and urls, and `/seo unbrowse autocomplete`
+for suggestions. People Also Ask comes from that SERP answer when it includes them.
+If Unbrowse is absent or returns `how: browse` or an error, and DataForSEO MCP is
+available, use `serp_organic_live_advanced`. Run `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run dataforseo_costs.py check serp_organic_live_advanced --count N`
+before each DataForSEO batch. If `"status": "needs_approval"`, show the cost estimate and ask the user.
+If `"status": "blocked"`, or neither provider is available, fall back to WebSearch.
+Search volume and keyword difficulty are not measured by Unbrowse. Leave
+`search_volume`, `difficulty_score`, and `current_position` null unless DataForSEO
+or GSC measured them, and say "not measured". Never invent those numbers.
 
 ### Step 3: Intent Classification
 

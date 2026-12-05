@@ -113,9 +113,11 @@ Load from `assets/` directory:
 - Dependencies identified
 - Risk mitigation strategies
 
-## DataForSEO Integration (Optional)
+## Unbrowse and DataForSEO
 
-If DataForSEO MCP tools are available, use `dataforseo_labs_google_competitors_domain` and `dataforseo_labs_google_domain_intersection` for real competitive intelligence, `dataforseo_labs_bulk_traffic_estimation` for traffic estimates, `kw_data_google_ads_search_volume` and `dataforseo_labs_bulk_keyword_difficulty` for keyword research, and `business_data_business_listings_search` for local business data.
+Use `/seo unbrowse` for Google and Bing result text (titles, urls, snippets, People Also Ask, AI Overview text, autocomplete) when the node is connected and `SEO_SERP_PROVIDER` is not `dataforseo`.
+
+If DataForSEO MCP tools are available, use `dataforseo_labs_google_competitors_domain` and `dataforseo_labs_google_domain_intersection` for competitive intelligence, `dataforseo_labs_bulk_traffic_estimation` for traffic estimates, `kw_data_google_ads_search_volume` and `dataforseo_labs_bulk_keyword_difficulty` for keyword research, and `business_data_business_listings_search` for local business data. Unbrowse does not measure search volume, keyword difficulty, CPC, traffic, or backlinks. If DataForSEO is not connected, leave those null and say "not measured".
 
 ## Error Handling
 

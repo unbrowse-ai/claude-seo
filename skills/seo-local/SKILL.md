@@ -294,9 +294,11 @@ Generate `LOCAL-SEO-ANALYSIS-{domain}.md` with:
 
 ---
 
-## DataForSEO Integration (Optional)
+## Unbrowse and DataForSEO
 
-If DataForSEO MCP tools are available, use `business_data_business_listings_search` for live GBP/business-listing data extraction and citation auditing across directories, and `serp_organic_live_advanced` for real-time local pack positions.
+Organic titles, urls, and snippets for a local query prefer `/seo unbrowse serp` when the node is connected and `SEO_SERP_PROVIDER` is not `dataforseo`. Unbrowse does not supply GBP listings, map-pack ranks, or review counts. Those stay not measured unless DataForSEO returns them.
+
+If DataForSEO MCP tools are available, use `business_data_business_listings_search` for live GBP/business-listing data and citation auditing, and `serp_organic_live_advanced` for local-pack positions when Unbrowse did not return the organic results.
 
 ---
 

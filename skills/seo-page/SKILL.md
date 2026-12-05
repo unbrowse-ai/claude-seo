@@ -154,7 +154,9 @@ Ready-to-use JSON-LD code for detected opportunities
 
 ## DataForSEO Integration (Optional)
 
-If DataForSEO MCP tools are available, use `serp_organic_live_advanced` for real SERP positions and `backlinks_summary` for backlink data and spam scores.
+If DataForSEO MCP tools are available, use `backlinks_summary` for backlink data and spam scores. SERP titles, urls, and snippets prefer Unbrowse (`/seo unbrowse serp`) when that node is connected and `SEO_SERP_PROVIDER` is not `dataforseo`; otherwise use `serp_organic_live_advanced`.
+
+Backlinks are not measured by Unbrowse. If DataForSEO is not connected, leave backlink counts null and say "not measured". An observed organic rank is `current_ranking: "Observed #4 (Unbrowse)"` with `current_position` left null.
 
 ## Error Handling
 

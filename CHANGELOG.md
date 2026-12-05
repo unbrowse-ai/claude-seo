@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Unbrowse extension for Google organic results, People Also Ask, AI Overview text, autocomplete, and Bing organic results from a local node. DataForSEO remains the source for search volume, keyword difficulty, CPC, and backlinks. Those four are reported as "not measured" when only Unbrowse is installed.
+
 ### Documentation
 
 - `CLAUDE.md` describes a single public repository; the private mirror

@@ -174,9 +174,13 @@ Follow the full templates in `references/audit-deliverables.md`:
 - **Medium**: Optimization opportunity (fix within 1 month)
 - **Low**: Nice to have (backlog)
 
+## Unbrowse Integration (Optional)
+
+If `unbrowse_do` is available, or `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run --extension unbrowse unbrowse_serp.py check` succeeds, spawn `seo-unbrowse` for Google organic titles, urls, snippets, People Also Ask, AI Overview text, autocomplete, and Bing organic results. Skip it when `SEO_SERP_PROVIDER=dataforseo`. Record the source as `unbrowse`. Leave `search_volume`, `difficulty_score`, `cpc`, and backlink counts null unless a measured source below supplied them, and say "not measured". Put an observed rank in `current_ranking` as `Observed #4 (Unbrowse)` and leave `current_position` null.
+
 ## DataForSEO Integration (Optional)
 
-If DataForSEO MCP tools are available, spawn the `seo-dataforseo` agent alongside existing subagents to enrich the audit with live data: real SERP positions, backlink profiles with spam scores, on-page analysis (Lighthouse), business listings, and AI visibility checks (ChatGPT scraper, LLM mentions).
+If DataForSEO MCP tools are available, spawn the `seo-dataforseo` agent alongside existing subagents for the metrics Unbrowse does not have: search volume, keyword difficulty, CPC, backlink profiles with spam scores, on-page analysis (Lighthouse), business listings, and AI visibility checks (ChatGPT scraper, LLM mentions). Use it for SERP text only when Unbrowse is not connected, returned `how: browse` or an error, or `SEO_SERP_PROVIDER=dataforseo`.
 
 ## Google API Integration (Optional)
 

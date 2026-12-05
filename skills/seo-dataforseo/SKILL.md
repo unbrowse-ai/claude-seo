@@ -36,6 +36,14 @@ is connected by checking if `serp_organic_live_advanced` or any DataForSEO tool
 is available. If tools are not available, inform the user the extension is not
 installed and provide install instructions.
 
+When Unbrowse is connected and `SEO_SERP_PROVIDER` is not `dataforseo`, send
+Google organic results, People Also Ask, AI Overview text, autocomplete, and
+Bing organic results to `/seo unbrowse` instead of `serp_organic_live_advanced`.
+Keep DataForSEO for search volume, keyword difficulty, CPC, backlinks, and the
+other modules below. If Unbrowse returns `how: browse` or an error, use
+DataForSEO for that SERP call. If only Unbrowse is available, leave volume,
+difficulty, CPC, and backlinks null and say "not measured". Never invent them.
+
 ## API Credit Awareness
 
 DataForSEO charges per API call. Be efficient:
@@ -383,10 +391,10 @@ Additional DataForSEO MCP tools are available for internal use but do not have d
 
 When DataForSEO MCP tools are available, other claude-seo skills can leverage live data:
 
-- **seo-audit**: Spawn `seo-dataforseo` agent for real SERP, backlink, on-page, and listings data
+- **seo-audit**: Spawn `seo-unbrowse` for SERP text when that node is connected, and `seo-dataforseo` for backlinks, volume, difficulty, CPC, on-page, and listings data
 - **seo-technical**: Use `on_page_instant_pages` / `on_page_lighthouse` for real crawl data, `domain_analytics_technologies_domain_technologies` for stack detection
 - **seo-content**: Use `kw_data_google_ads_search_volume`, `dataforseo_labs_bulk_keyword_difficulty`, `dataforseo_labs_search_intent` for real keyword metrics, `content_analysis_summary` for content quality
-- **seo-page**: Use `serp_organic_live_advanced` for real SERP positions, `backlinks_summary` for link data
+- **seo-page**: Use Unbrowse for SERP titles, urls, and snippets; `backlinks_summary` stays here. Backlinks are not measured when only Unbrowse is installed
 - **seo-images**: No Google Images SERP tool on the pinned MCP server; use any `images` element from `serp_organic_live_advanced`, cross-referenced with the on-page image audit
 - **seo-geo**: Use `ai_optimization_chat_gpt_scraper` for real ChatGPT visibility, `ai_opt_llm_ment_search` for LLM mention tracking
 - **seo-plan**: Use `dataforseo_labs_google_competitors_domain`, `dataforseo_labs_google_domain_intersection`, `dataforseo_labs_bulk_traffic_estimation` for real competitive intelligence

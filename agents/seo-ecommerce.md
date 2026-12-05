@@ -22,6 +22,7 @@ When delegated tasks during an SEO audit or analysis:
 3. Validate Product schema against Google's required and recommended fields
 4. If DataForSEO credentials available, fetch marketplace data via
    `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run dataforseo_merchant.py`
+   Shopping prices, ranked-keyword lists, search volume, and CPC are not measured by Unbrowse. If DataForSEO is absent, say "not measured" and do not invent them. A keyword's Google organic titles and urls may already have been passed in from Unbrowse.
 
 ## Cost Guardrails
 

@@ -25,9 +25,9 @@ directory because hosted marketplaces reject one. Repository users run
 with a bare Python interpreter.
 
 Comprehensive SEO analysis across all industries (SaaS, local services,
-e-commerce, publishers, agencies). Orchestrates 28 sub-skills (22 core + 1 framework
-integration + 5 extension mirrors) and 20 sub-agents. A separate optional Firecrawl
-extension is also installable (see "Optional Extensions" below).
+e-commerce, publishers, agencies). Orchestrates 29 sub-skills (22 core + 1 framework
+integration + 6 extension mirrors) and 21 sub-agents. Optional Firecrawl and
+Unbrowse extensions are also installable (see "Optional Extensions" below).
 
 ## Quick Reference
 
@@ -61,6 +61,7 @@ extension is also installable (see "Optional Extensions" below).
 | `/seo posthog [command]` | PostHog via MCP: GA4 alternative or supplement (extension) |
 | `/seo firecrawl [command] <url>` | Full-site crawling and site mapping (extension) |
 | `/seo dataforseo [command]` | Live SEO data via DataForSEO (extension) |
+| `/seo unbrowse [command] <keyword>` | Google/Bing result text, People Also Ask, AI Overview text, autocomplete via local Unbrowse (extension) |
 | `/seo image-gen [use-case] <description>` | AI image generation for SEO assets (extension) |
 | `/seo bing [command] <url>` | Bing Webmaster Tools link data and IndexNow URL submission (extension) |
 | `/seo shopify [crawl\|check] <url>` | Uncapped signed crawl of a Shopify store you administer, then the audit pipeline (extension) |
@@ -240,7 +241,7 @@ Weighted aggregate of all categories:
 
 ## Sub-Skills
 
-This skill orchestrates 28 specialized sub-skills (22 core + 1 framework integration + 5 extension mirrors; `seo` is the 29th skill in `skills/`):
+This skill orchestrates 29 specialized sub-skills (22 core + 1 framework integration + 6 extension mirrors; `seo` is the 30th skill in `skills/`):
 
 1. **seo-audit** - Full website audit with parallel subagents
 2. **seo-page** - Deep single-page analysis
@@ -265,11 +266,12 @@ This skill orchestrates 28 specialized sub-skills (22 core + 1 framework integra
 21. **seo-drift** - SEO drift monitoring
 22. **seo-ecommerce** - E-commerce SEO
 23. **seo-flow** - FLOW framework integration
-24. **seo-dataforseo** - Live SERP and keyword data via DataForSEO MCP (extension mirror)
-25. **seo-image-gen** - AI image generation for SEO assets (extension mirror)
-26. **seo-bing** - Bing Webmaster Tools and IndexNow (extension mirror)
-27. **seo-shopify** - Shopify Crawler Access signed crawl (extension mirror)
-28. **seo-posthog** - PostHog analytics via MCP (extension mirror)
+24. **seo-dataforseo** - Live SERP metrics and keyword data via DataForSEO MCP (extension mirror)
+25. **seo-unbrowse** - Google/Bing result text, People Also Ask, AI Overview text, and autocomplete via a local Unbrowse node (extension mirror)
+26. **seo-image-gen** - AI image generation for SEO assets (extension mirror)
+27. **seo-bing** - Bing Webmaster Tools and IndexNow (extension mirror)
+28. **seo-shopify** - Shopify Crawler Access signed crawl (extension mirror)
+29. **seo-posthog** - PostHog analytics via MCP (extension mirror)
 
 ### Optional Extensions
 
@@ -277,11 +279,11 @@ The following ship in `extensions/` rather than `skills/` and require a separate
 installer to activate (see each extension's `install.sh`/`install.ps1`):
 
 All optional extensions are reachable through `/seo` subcommands once
-installed: firecrawl, dataforseo, and image-gen, plus `/seo ahrefs`,
+installed: firecrawl, dataforseo, unbrowse, and image-gen, plus `/seo ahrefs`,
 `/seo bing`, `/seo matomo`, `/seo posthog`, `/seo profound`, `/seo seranking`,
 `/seo shopify`, and `/seo unlighthouse`. Each installs as its own sub-skill,
 so the model also auto-routes to their descriptions without the `/seo` prefix.
-The seo-dataforseo, seo-image-gen, seo-bing, seo-shopify and seo-posthog skills
+The seo-dataforseo, seo-unbrowse, seo-image-gen, seo-bing, seo-shopify and seo-posthog skills
 already ship in `skills/` as mirrors; their installers only add what the skill
 needs (an MCP server, API keys, or a `.shopify-env` template).
 
@@ -315,7 +317,8 @@ For parallel analysis during audits:
 - `seo-drift` -- Baseline comparison (conditional: drift baseline exists for URL)
 - `seo-ecommerce` -- Product schema, marketplace intel (conditional: e-commerce detected)
 - `seo-flow` -- FLOW framework prompts applied to one URL and stage (not spawned by `/seo audit` or by the `/seo flow` skill; delegate to it explicitly when a FLOW stage analysis should run in its own context)
-- `seo-dataforseo` -- Live SERP, keyword, backlink, local SEO data (extension, optional)
+- `seo-dataforseo` -- Search volume, keyword difficulty, CPC, backlinks, on-page, and listings (extension, optional). SERP text prefers `seo-unbrowse` when that node is connected unless `SEO_SERP_PROVIDER=dataforseo`
+- `seo-unbrowse` -- Google organic results, People Also Ask, AI Overview text, autocomplete, and Bing organic results from a local Unbrowse node (extension, optional). Does not measure search volume, keyword difficulty, CPC, or backlinks; those stay null and are reported as "not measured" when no measured source ran
 - `seo-image-gen` -- SEO image audit and generation plan (extension, optional; not spawned by `/seo audit`, delegate to it explicitly when an OG/social image audit is wanted)
 - `seo-posthog` -- Organic traffic, landing pages, device, country and referrer reports via the PostHog MCP (extension, optional; conditional: spawned when the PostHog MCP `exec` tool is available)
 

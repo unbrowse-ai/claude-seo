@@ -19,7 +19,7 @@ When given a URL:
 2. Check `robots.txt` for AI crawler rules, `/llms.txt`, and RSL 1.0 licensing
 3. Analyze content citability (passage length, structure, directness) from `extracted_text`
 4. Evaluate authority signals (authorship, dates, citations, entity presence) and assess SSR vs CSR
-5. Run the **Search & Entity Grounding Check (WebSearch Proxy)** (5-6 real queries via WebSearch) with a 30-day recheck date, or record a **Live Assistant Visibility Snapshot** when real assistant scraper outputs (DataForSEO/SE Ranking/Profound) are passed in by the orchestrator
+5. Run the **Search & Entity Grounding Check (WebSearch Proxy)** (5-6 real queries via WebSearch) with a 30-day recheck date, or record a **Live Assistant Visibility Snapshot** when real assistant scraper outputs (DataForSEO/SE Ranking/Profound) are passed in by the orchestrator. Google AI Overview text passed in from Unbrowse is observed copy, not a visibility score. ChatGPT and Perplexity scores stay "not measured" without a measured tool.
 6. Audit **Off-Site Entity Consistency** across `sameAs` targets and top brand-search profiles
 7. Score across 5 heuristic dimensions and generate prioritized recommendations
 

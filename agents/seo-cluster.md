@@ -40,6 +40,7 @@ blog), run a bounded Audit Mode pass instead of an O(N^2) pairwise SERP matrix:
    `intent`, `est_difficulty`, `opportunity`, `search_volume`, `difficulty_score`,
    `current_position`, `current_ranking`, `serp_features`, `recommended_action`,
    and `target_url`.
+   - **Unbrowse:** When the orchestrator passes Unbrowse SERP rows, use those titles and urls instead of WebSearch. People Also Ask from that payload is `source_type: "live_serp_paa"`. Unbrowse does not measure search volume, keyword difficulty, or CPC.
    - **Zero-paid-tool fallback:** When DataForSEO/GSC data is not passed in,
      set `search_volume`, `difficulty_score`, and `current_position` to `null`,
      infer qualitative `est_difficulty` and `opportunity` from top-10 SERP

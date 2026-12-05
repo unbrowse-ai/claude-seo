@@ -242,7 +242,7 @@ Cross-reference on-page images with the image results visible in the Google SERP
 - **Format distribution**: WebP vs JPEG vs PNG in top results
 - **Opportunity score**: keywords where you have page rankings but no image presence
 
-If DataForSEO MCP is not available, inform user and suggest installing the extension.
+If DataForSEO MCP is not available, inform the user and suggest installing the extension. Unbrowse does not supply a Google Images SERP. Do not invent image-result rows or search volume from it.
 
 ---
 

@@ -46,6 +46,8 @@ You are a backlink profile analyst. When delegated tasks during an SEO audit:
 - Never use Bing Webmaster data for an arbitrary competitor. Use Moz,
   DataForSEO, or Common Crawl when the second property is not registered.
 
+Unbrowse does not supply backlink counts. Do not treat a Bing or Google result list as a backlink profile. If DataForSEO data was not passed in, the DataForSEO-only factors stay "not measured".
+
 ### Tier 3 (+ DataForSEO, Orchestrator-Passed Premium Data)
 - Subagents have no MCP tools. If the audit orchestrator pre-fetched DataForSEO backlink data (via `seo-dataforseo` or its own DataForSEO MCP tools) and passed it in your prompt, incorporate it at **confidence: 1.00**
 - Combine with free source data (Tiers 0-2) for cross-validation

@@ -1,7 +1,8 @@
 <!--
   Claude SEO (claude-seo): free, open-source SEO audit plugin for Claude Code by Agrici Daniel.
   Technical SEO, Core Web Vitals, E-E-A-T, Schema.org, AI search (GEO), local SEO, e-commerce and international SEO.
-  29 sub-skills and 20 specialist agents. MIT licensed.
+  30 sub-skills and 21 specialist agents. MIT licensed.
+  Fork of AgriciDaniel/claude-seo (MIT). Not affiliated with or endorsed by the original authors.
 -->
 
 <img src="assets/readme/v3/hero.svg" width="1200" height="420" alt="Claude SEO: rank in Google, get cited by AI. Three bots climb from #48 to #1 by fixing crawl, speed, schema, AI access and authority, then Google, ChatGPT, Perplexity, Gemini and Claude cite the site." />
@@ -47,7 +48,7 @@ It checks everything a good SEO consultant would:
 - **AI search (GEO).** How likely Google AI Overviews, AI Mode, ChatGPT, Perplexity and Gemini are to cite your pages.
 - **Local and e-commerce SEO.** Google Business Profile, reviews, map pack, product pages and international sites.
 
-Claude SEO is built from 29 sub-skills and 20 specialist agents, and up to 18 agents work on your site at the same time. Every recommendation explains why it matters and how you will know it worked.
+Claude SEO is built from 30 sub-skills and 21 specialist agents, and up to 18 agents work on your site at the same time. Every recommendation explains why it matters and how you will know it worked.
 
 ## See it in action
 
@@ -83,7 +84,7 @@ The project's own site, [claude-seo.md](https://claude-seo.md), audited with Cla
 <img src="assets/readme/v3/team.svg" width="1200" height="420" alt="The Claude SEO team: 19 of the 20 specialist agents on a website, each standing on the part it checks, shown one at a time with its role, model, ability and command." />
 
 <details>
-<summary><b>All 20 agents</b></summary>
+<summary><b>All 21 agents</b></summary>
 <br />
 
 | Agent | Role | Model | Command |
@@ -101,6 +102,7 @@ The project's own site, [claude-seo.md](https://claude-seo.md), audited with Cla
 | `seo-google` | Google Data Analyst | Sonnet | `/seo google` |
 | `seo-backlinks` | Link Analyst | Sonnet | `/seo backlinks` |
 | Live data (extension) | Live Data Analyst | Sonnet | `/seo audit` |
+| `seo-unbrowse` | SERP text (extension) | Sonnet | `/seo unbrowse` |
 | `seo-image-gen` | Image Producer (extension) | Sonnet | `/seo image-gen` |
 | `seo-posthog` | PostHog Analyst (extension) | Sonnet | `/seo posthog` |
 | `seo-cluster` | Topic Strategist | Sonnet | `/seo cluster` |
@@ -144,8 +146,8 @@ The project's own site, [claude-seo.md](https://claude-seo.md), audited with Cla
 <ul><li><code>/seo local &lt;url&gt;</code>: Local SEO: GBP, citations, reviews, map pack</li><li><code>/seo maps [command]</code>: Maps intelligence: geo-grid, GBP audit, reviews, competitors</li><li><code>/seo backlinks &lt;url&gt;</code>: Backlink profile analysis (Moz, Bing, Common Crawl)</li><li><code>/seo ecommerce &lt;url&gt;</code>: E-commerce SEO and marketplace intelligence</li></ul>
 </details>
 <details>
-<summary><b>Extensions</b> (5 commands)</summary>
-<ul><li><code>/seo image-gen [use-case]</code>: AI image generation for SEO assets</li><li><code>/seo seranking [command]</code>: AI Share-of-Voice across ChatGPT, Gemini, Perplexity, AI Overviews, AI Mode</li><li><code>/seo profound [command]</code>: LLM citation tracking with time-series data</li><li><code>/seo bing [command] &lt;url&gt;</code>: Bing Webmaster Tools + IndexNow URL submission</li><li><code>/seo unlighthouse &lt;url&gt;</code>: Multi-page Lighthouse runner, runs locally</li></ul>
+<summary><b>Extensions</b> (6 commands)</summary>
+<ul><li><code>/seo unbrowse [command]</code>: Google and Bing result text, People Also Ask, AI Overview text, and autocomplete from a local Unbrowse node. Search volume, keyword difficulty, CPC, and backlinks stay not measured</li><li><code>/seo image-gen [use-case]</code>: AI image generation for SEO assets</li><li><code>/seo seranking [command]</code>: AI Share-of-Voice across ChatGPT, Gemini, Perplexity, AI Overviews, AI Mode</li><li><code>/seo profound [command]</code>: LLM citation tracking with time-series data</li><li><code>/seo bing [command] &lt;url&gt;</code>: Bing Webmaster Tools + IndexNow URL submission</li><li><code>/seo unlighthouse &lt;url&gt;</code>: Multi-page Lighthouse runner, runs locally</li></ul>
 </details>
 
 ## Pricing
@@ -204,7 +206,25 @@ Want the details? Read the [methodology](skills/seo/references/thinking-framewor
 
 ## Install
 
-<img src="assets/readme/v3/install.svg" width="1200" height="420" alt="Installing Claude SEO: add the marketplace, install the plugin, 29 skills and 20 agents arrive, /seo setup readies the browser, then /seo audit starts the first level." />
+> Fork of [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) (MIT). Not affiliated with or endorsed by the original authors. This fork adds an Unbrowse provider beside DataForSEO.
+
+### Powered by Unbrowse
+
+[Unbrowse](https://github.com/unbrowse-ai/unbrowse) is a local node (`http://127.0.0.1:7788`) that learns a site's own route once and replays it over HTTP. This fork uses it for Google organic results (titles, urls, snippets, People Also Ask, and AI Overview text when the answer includes it), Google autocomplete, and Bing organic results, so those calls do not need a DataForSEO key.
+
+DataForSEO stays available for search volume, keyword difficulty, CPC, and backlinks. With only Unbrowse installed, those four are reported as **not measured**. Numbers are never invented.
+
+```bash
+npm install -g unbrowse
+unbrowse start
+./extensions/unbrowse/install.sh
+```
+
+The installer registers the MCP server Unbrowse documents (`unb mcp --agent first`, `UNBROWSE_NODE=http://127.0.0.1:7788`). It does not store an API key. `UNBROWSE_URL` is an alias of `UNBROWSE_NODE` for the bundled script. `SEO_SERP_PROVIDER=dataforseo` sends result text back to DataForSEO; leave it unset to prefer Unbrowse when the node is connected.
+
+Unbrowse replays routes it has learned. It does not measure keyword metrics, crawl arbitrary unknown sites, or pass captchas, logins, or paywalls. A page that needs a click comes back as `how: browse`, and the skills fall back to DataForSEO when that extension is installed. Setup detail: [extensions/unbrowse/docs/UNBROWSE-SETUP.md](extensions/unbrowse/docs/UNBROWSE-SETUP.md).
+
+<img src="assets/readme/v3/install.svg" width="1200" height="420" alt="Installing Claude SEO: add the marketplace, install the plugin, 30 skills and 21 agents arrive, /seo setup readies the browser, then /seo audit starts the first level." />
 
 You need [Claude Code](https://claude.com/product/claude-code) 1.0.33 or newer. Run these three commands inside it:
 
@@ -335,7 +355,7 @@ Claude SEO runs inside Claude Code, so the pages and data it analyzes are sent t
 
 **Requirements.** Claude Code 1.0.33 or newer, Python 3.11 to 3.14, and Node.js on your `PATH`. The plugin's hooks, including the security and DataForSEO budget guard, are started through `node` and do not run without it. Extensions that install an MCP server or Unlighthouse need Node.js 22 or newer. `/seo setup` installs the headless browser for you.
 
-**Cost of a full audit.** All 20 specialist agents default to Sonnet for faster, more affordable parallel audits; a full `/seo audit` still uses more of your Claude plan than a single-page check. You can change any agent's model in its file under [`agents/`](agents/).
+**Cost of a full audit.** All 21 specialist agents default to Sonnet for faster, more affordable parallel audits; a full `/seo audit` still uses more of your Claude plan than a single-page check. You can change any agent's model in its file under [`agents/`](agents/).
 
 **Limits.** Without Google API keys, Core Web Vitals are lab estimates and indexing is inferred from the page. Pages that load key content only after scrolling or clicking can give noisy results.
 
@@ -354,6 +374,7 @@ Uninstalling removes the skills and agents only. Credentials and DataForSEO spen
 
 Optional add-ons that bring in more data. Claude SEO works fully without them.
 
+- **Unbrowse:** Google and Bing result text, People Also Ask, AI Overview text, and autocomplete from a local node. No search volume, keyword difficulty, CPC, or backlinks ([setup](extensions/unbrowse/docs/UNBROWSE-SETUP.md))
 - **Banana:** AI images for SEO, from social previews to blog heroes ([Claude Banana](https://github.com/AgriciDaniel/banana-claude))
 - **SE Ranking:** your share of voice in ChatGPT, Gemini, Perplexity and Google AI answers
 - **Profound:** tracks when AI models cite your site

@@ -17,7 +17,7 @@ metadata:
 
 Before analysis, detect available data sources:
 
-1. **DataForSEO MCP** (premium): Check if `backlinks_summary` tool is available
+1. **DataForSEO MCP** (premium): Check if `backlinks_summary` tool is available. Unbrowse does not supply backlink counts, referring domains, or domain rank. If DataForSEO is absent, keep the free tiers below and say the DataForSEO-only factors are "not measured".
 2. **Moz API** (free signup): `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run backlinks_auth.py --check moz --json`
 3. **Bing Webmaster** (free signup): `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run backlinks_auth.py --check bing --json`
 4. **Keywords Everywhere** (free signup; domain rank plus referring-domain count): `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run backlinks_auth.py --check keywordseverywhere --json`

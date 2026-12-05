@@ -54,9 +54,9 @@ in case a recipe needs a specific call.
 
 ## Overview
 
-Claude SEO is a Tier 4 SEO analysis skill with 29 sub-skills (22 core + 1 orchestrator +
-1 framework integration + 5 extension mirrors), 20 sub-agents (16 core + 1 framework
-integration + 3 extension mirrors), and 70 Python execution scripts.
+Claude SEO is a Tier 4 SEO analysis skill with 30 sub-skills (22 core + 1 orchestrator +
+1 framework integration + 6 extension mirrors), 21 sub-agents (16 core + 1 framework
+integration + 4 extension mirrors), and 70 Python execution scripts.
 
 ## Quick Reference
 
@@ -89,7 +89,8 @@ integration + 3 extension mirrors), and 70 Python execution scripts.
 | `/seo backlinks <url>` | Backlink profile analysis |
 | `/seo backlinks setup` | Setup free backlink APIs |
 | `/seo backlinks verify <url>` | Verify known backlinks still exist |
-| `/seo dataforseo [cmd]` | Live SEO data via DataForSEO (extension) |
+| `/seo dataforseo [cmd]` | Live SEO metrics via DataForSEO (extension) |
+| `/seo unbrowse [cmd] <keyword>` | Google/Bing result text, People Also Ask, AI Overview text, autocomplete via local Unbrowse (extension) |
 | `/seo image-gen [use-case]` | AI image generation for SEO assets (extension) |
 | `/seo firecrawl [cmd] <url>` | Full-site crawling and site mapping (extension) |
 | `/seo ahrefs [cmd] <target>` | Ahrefs backlink and keyword data (extension) |
@@ -142,7 +143,7 @@ bash install.sh
 ## Architecture
 
 ```
-skills/                    # 29 sub-skills (auto-discovered)
+skills/                    # 30 sub-skills (auto-discovered)
   seo/SKILL.md            # Main orchestrator + routing
   seo-cluster/            # Semantic clustering (v1.9.0)
   seo-sxo/                # Search Experience Optimization (v1.9.0)
@@ -168,14 +169,15 @@ skills/                    # 29 sub-skills (auto-discovered)
   seo-competitor-pages/   # Competitor pages
   seo-flow/               # FLOW framework integration
   seo-dataforseo/         # DataForSEO (extension)
+  seo-unbrowse/           # Unbrowse SERP text (extension)
   seo-image-gen/          # AI images (extension)
   seo-bing/               # Bing Webmaster and IndexNow (extension)
   seo-shopify/            # Shopify Crawler Access signed crawl (extension)
   seo-posthog/            # PostHog analytics via MCP (extension)
-agents/                    # 20 subagents
+agents/                    # 21 subagents
 scripts/                   # 70 Python scripts, including the managed runtime
 schema/                    # JSON-LD templates
-extensions/                # 11 extensions. 5 MCP: DataForSEO, Firecrawl, Banana, Ahrefs, PostHog. 6 non-MCP: SE Ranking, Profound, Bing Webmaster, Matomo, Unlighthouse, Shopify
+extensions/                # 12 extensions. 6 MCP: DataForSEO, Firecrawl, Banana, Ahrefs, PostHog, Unbrowse. 6 non-MCP: SE Ranking, Profound, Bing Webmaster, Matomo, Unlighthouse, Shopify
 ```
 
 ## Key Principles

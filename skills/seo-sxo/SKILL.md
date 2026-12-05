@@ -162,14 +162,16 @@ Read `references/wireframe-templates.md` for templates.
    - YES: "Add pricing CTA with annual savings badge below hero, linking to /pricing#enterprise"
 4. Output as semantic HTML section outline with annotations
 
-## DataForSEO Integration
+## Unbrowse and DataForSEO
+
+When Unbrowse is connected and `SEO_SERP_PROVIDER` is not `dataforseo`, use `/seo unbrowse serp` for titles, urls, snippets, People Also Ask, and AI Overview text. Fall back to DataForSEO, then WebSearch, when Unbrowse is absent or returns `how: browse` or an error.
 
 If DataForSEO MCP tools are available:
 
-1. **Before any API call**, run cost estimate and confirm with user
-2. Use `serp_organic_live_advanced` for precise SERP data (positions, features, snippets)
+1. **Before any DataForSEO call**, run cost estimate and confirm with user
+2. Use `serp_organic_live_advanced` only for the SERP fallback above
 3. Use `kw_data_google_ads_search_volume` for search volume and competition metrics
-4. Fall back to WebSearch if DataForSEO unavailable -- note reduced precision in output
+4. If DataForSEO is unavailable, leave search volume, keyword difficulty, and CPC null and say "not measured". Unbrowse does not measure them. Do not invent numbers.
 
 ## SXO Score vs SEO Health Score
 
