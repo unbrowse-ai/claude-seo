@@ -122,7 +122,7 @@ def test_weighted_score_math_supports_float_and_percentage_weights_and_catches_e
     assert any("75" in err and "95" in err for err in res_bad_s["errors"])
 
 
-@pytest.mark.parametrize("source", ["websearch", "estimated", "unmeasured_discovery", "autocomplete"])
+@pytest.mark.parametrize("source", ["websearch", "estimated", "unmeasured_discovery", "autocomplete", "unbrowse"])
 @pytest.mark.parametrize("field,val", [("search_volume", 2400), ("difficulty_score", 42), ("current_position", "8")])
 def test_unmeasured_keyword_with_numeric_metric_fails(source: str, field: str, val) -> None:
     payload = {

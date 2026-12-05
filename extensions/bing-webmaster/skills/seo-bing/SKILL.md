@@ -47,6 +47,7 @@ specifically for **Amazon/Bing/Naver/Seznam.cz/Yandex/Yep indexing** and
   URLs.
 - The user manages both properties and wants to compare their Bing link data.
   For an arbitrary competitor, route to DataForSEO, Moz, or Common Crawl.
+  Bing organic result text (titles, urls, snippets) is `/seo unbrowse bing`, not this Webmaster API. Unbrowse does not measure backlinks.
 
 ## Cross-skill delegation
 

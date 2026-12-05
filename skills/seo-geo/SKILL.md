@@ -389,7 +389,9 @@ Generate `GEO-ANALYSIS.md` with:
 4. Implement comprehensive entity linking (sameAs across platforms)
 5. Develop unique tools or calculators
 
-## DataForSEO Integration (Optional)
+## Unbrowse and DataForSEO
+
+When Unbrowse is connected and `SEO_SERP_PROVIDER` is not `dataforseo`, read Google AI Overview text from `/seo unbrowse serp` when the answer includes it. That text is an observation, not a visibility score. ChatGPT, Perplexity, and other assistant scores stay "not measured" unless a measured tool returned them.
 
 If DataForSEO MCP tools are available, use `ai_optimization_chat_gpt_scraper` to check what ChatGPT web search returns for target queries (real GEO visibility check) and `ai_opt_llm_ment_search` with `ai_opt_llm_ment_top_domains` for LLM mention tracking across AI platforms.
 

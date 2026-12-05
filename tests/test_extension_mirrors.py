@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # maxTurns, tools and prompt.
 AGENT_MIRRORS = [
     ("agents/seo-dataforseo.md", "extensions/dataforseo/agents/seo-dataforseo.md"),
+    ("agents/seo-unbrowse.md", "extensions/unbrowse/agents/seo-unbrowse.md"),
     ("agents/seo-image-gen.md", "extensions/banana/agents/seo-image-gen.md"),
     ("agents/seo-posthog.md", "extensions/posthog/agents/seo-posthog.md"),
 ]
@@ -35,12 +36,13 @@ DATAFORSEO_EXT = ROOT / "extensions/dataforseo/skills/seo-dataforseo"
 # The Shopify (#302) and PostHog (#336) skills are mirrored for the same reason.
 IDENTICAL_SKILL_MIRRORS = [
     ("skills/seo-bing", "extensions/bing-webmaster/skills/seo-bing"),
+    ("skills/seo-unbrowse", "extensions/unbrowse/skills/seo-unbrowse"),
     ("skills/seo-shopify", "extensions/shopify/skills/seo-shopify"),
     ("skills/seo-posthog", "extensions/posthog/skills/seo-posthog"),
 ]
 
 # The plugin-install detection every mirrored extension installer shares.
-PLUGIN_AWARE_INSTALLERS = ["bing-webmaster", "shopify", "posthog"]
+PLUGIN_AWARE_INSTALLERS = ["bing-webmaster", "shopify", "posthog", "unbrowse"]
 LAUNCHER_TOKEN = '"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo"'
 MANUAL_LAUNCHER = '"$HOME/.claude/skills/seo/scripts/claude-seo"'
 

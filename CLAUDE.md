@@ -4,9 +4,9 @@
 
 This repository contains **Claude SEO**, a Tier 4 Claude Code skill for comprehensive
 SEO analysis across all industries. It follows the Agent Skills open standard and the
-3-layer architecture (directive, orchestration, execution). 29 sub-skills (22 core +
-1 orchestrator + 1 framework integration + 5 extension mirrors), 20 sub-agents (16 core +
-1 framework integration + 3 extension mirrors), and an extensible reference
+3-layer architecture (directive, orchestration, execution). 30 sub-skills (22 core +
+1 orchestrator + 1 framework integration + 6 extension mirrors), 21 sub-agents (16 core +
+1 framework integration + 4 extension mirrors), and an extensible reference
 system cover technical SEO, content quality,
 schema markup, image optimization, sitemap architecture, AI search optimization,
 local SEO (GBP, citations, reviews, map pack), maps intelligence, semantic topic
@@ -24,7 +24,7 @@ claude-seo/
   .claude-plugin/
     plugin.json                    # Plugin manifest (v2.7.1)
     marketplace.json               # Marketplace catalog for distribution
-  skills/                            # 29 sub-skills (auto-discovered)
+  skills/                            # 30 sub-skills (auto-discovered)
     seo/                           # Main orchestrator skill
       SKILL.md                     # Entry point, routing table, core rules
       references/                  # On-demand knowledge files (17 files)
@@ -64,14 +64,15 @@ claude-seo/
     seo-ecommerce/               # E-commerce SEO (v1.9.0, by Matej Marjanovic)
       SKILL.md
       references/                # Marketplace API endpoints
-    seo-dataforseo/SKILL.md     # Live SEO data via DataForSEO MCP (extension mirror)
+    seo-dataforseo/SKILL.md     # Live SEO metrics via DataForSEO MCP (extension mirror)
+    seo-unbrowse/SKILL.md       # SERP text via a local Unbrowse node (extension mirror)
     seo-image-gen/              # AI image generation for SEO assets (extension mirror)
       SKILL.md
       references/                # Image gen reference files (9 files)
     seo-bing/SKILL.md           # Bing Webmaster Tools and IndexNow (extension mirror)
     seo-shopify/SKILL.md        # Shopify Crawler Access signed crawl (extension mirror)
     seo-posthog/SKILL.md        # PostHog analytics via MCP (extension mirror)
-  agents/                          # 20 subagents (auto-discovered)
+  agents/                          # 21 subagents (auto-discovered)
     seo-technical.md             # Crawlability, indexability, security
     seo-content.md               # E-E-A-T, readability, thin content
     seo-schema.md                # Structured data validation
@@ -85,6 +86,7 @@ claude-seo/
     seo-google.md                # Google API analyst (CrUX, GSC, GA4)
     seo-backlinks.md             # Backlink profile analyst (Moz, Bing, CC, verify)
     seo-dataforseo.md            # DataForSEO data analyst
+    seo-unbrowse.md              # Unbrowse SERP text analyst
     seo-image-gen.md             # SEO image audit analyst
     seo-posthog.md               # PostHog analytics analyst (read-only HogQL via MCP)
     seo-cluster.md               # Semantic clustering analysis
@@ -166,7 +168,8 @@ claude-seo/
     shopify_crawl.py             # Signed sitemap-driven Shopify storefront crawl
     runtime.py                   # Managed runtime behind the claude-seo launcher
   schema/                          # Schema.org JSON-LD templates
-  extensions/                      # 11 optional add-ons (5 MCP, 6 non-MCP)
+  extensions/                      # 12 optional add-ons (6 MCP, 6 non-MCP)
+    unbrowse/                    # Local Unbrowse node for SERP text (MCP, no paid key)
     dataforseo/                  # DataForSEO MCP install scripts
     firecrawl/                   # Firecrawl MCP install scripts
     banana/                      # Banana MCP install scripts

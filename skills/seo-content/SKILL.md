@@ -248,6 +248,8 @@ drawing conclusions. A date overlap is a hypothesis, never proof of cause.
 
 If DataForSEO MCP tools are available, use `kw_data_google_ads_search_volume` for real keyword volume data, `dataforseo_labs_bulk_keyword_difficulty` for difficulty scores, `dataforseo_labs_search_intent` for intent classification, and `content_analysis_summary` for content quality analysis.
 
+Unbrowse does not measure search volume, keyword difficulty, or CPC. If DataForSEO is not connected, leave those numbers null and say "not measured". Do not estimate them from autocomplete or SERP text.
+
 ## Error Handling
 
 | Scenario | Action |

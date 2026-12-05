@@ -193,8 +193,9 @@ Identify mismatches between organic and Shopping visibility.
 
 ### Workflow
 
-1. Fetch organic rankings via seo-dataforseo:
+1. A keyword you already have can be checked on the Google organic SERP with `/seo unbrowse serp` when Unbrowse is connected and `SEO_SERP_PROVIDER` is not `dataforseo`. The list of keywords a domain ranks for is not an Unbrowse result. Fetch that list via seo-dataforseo:
    `dataforseo_labs_google_ranked_keywords` for domain
+   If DataForSEO is absent, say ranked keywords, search volume, and CPC are "not measured". Do not invent them.
 2. Fetch Google Shopping presence through the Merchant REST script (not an
    MCP tool; the cost-ledger key is `merchant_google_products_search`):
    `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run dataforseo_merchant.py search <keyword>`

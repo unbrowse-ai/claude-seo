@@ -231,7 +231,11 @@ When the user asks for "just an outline" or "content outline" instead of a full 
 
 ## DataForSEO Integration (Optional)
 
-If DataForSEO MCP tools are available, use `serp_organic_live_advanced` for real SERP data and competitor analysis, `kw_data_google_ads_search_volume` for keyword volume, `dataforseo_labs_bulk_keyword_difficulty` for difficulty scores, `dataforseo_labs_search_intent` for intent classification, and `on_page_content_parsing` for competitor content extraction.
+If DataForSEO MCP tools are available, use `kw_data_google_ads_search_volume` for keyword volume, `dataforseo_labs_bulk_keyword_difficulty` for difficulty scores, `dataforseo_labs_search_intent` for intent classification, and `on_page_content_parsing` for competitor content extraction.
+
+## Unbrowse for result text
+
+When Unbrowse is connected and `SEO_SERP_PROVIDER` is not `dataforseo`, prefer `/seo unbrowse` for Google organic titles, urls, snippets, People Also Ask, AI Overview text, and autocomplete. Use DataForSEO `serp_organic_live_advanced` only when Unbrowse is absent, errors, or the provider is pinned to DataForSEO. Search volume, keyword difficulty, and CPC stay on DataForSEO. If only Unbrowse is available, set those to null and say "not measured". Never invent them.
 
 ## Ahrefs Integration (Optional)
 

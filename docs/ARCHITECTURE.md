@@ -6,7 +6,7 @@ Claude SEO follows Anthropic's official Claude Code skill specification with a m
 
 ## Directory Structure
 
-The plugin ships 29 sub-skills (22 core + 1 orchestrator + 1 framework integration + 5 extension mirrors) and 20 sub-agents (16 core + 1 framework integration + 3 extension mirrors).
+The plugin ships 30 sub-skills (22 core + 1 orchestrator + 1 framework integration + 6 extension mirrors) and 21 sub-agents (16 core + 1 framework integration + 4 extension mirrors).
 
 ```
 ~/.claude/plugins/.../claude-seo/
@@ -39,6 +39,7 @@ The plugin ships 29 sub-skills (22 core + 1 orchestrator + 1 framework integrati
 │   ├── seo-google/             # Google SEO APIs (GSC, PSI, CrUX, GA4)
 │   ├── seo-flow/               # FLOW framework integration (CC BY 4.0)
 │   ├── seo-dataforseo/         # DataForSEO MCP mirror (extension surface)
+│   ├── seo-unbrowse/           # Unbrowse local-node mirror (SERP text)
 │   ├── seo-image-gen/          # Banana MCP mirror (extension surface)
 │   ├── seo-bing/               # Bing Webmaster + IndexNow mirror (extension surface)
 │   ├── seo-shopify/            # Shopify Crawler Access mirror (extension surface)
@@ -63,6 +64,7 @@ The plugin ships 29 sub-skills (22 core + 1 orchestrator + 1 framework integrati
     ├── seo-google.md           # GSC, PSI, CrUX, GA4 analyst
     ├── seo-flow.md             # FLOW framework prompt selection
     ├── seo-dataforseo.md       # DataForSEO MCP mirror
+    ├── seo-unbrowse.md         # Unbrowse SERP text mirror
     ├── seo-image-gen.md        # Banana MCP mirror
     └── seo-posthog.md          # PostHog MCP mirror
 ```
@@ -277,10 +279,22 @@ helper module like `url_safety.py`, not a command. The Unlighthouse wrapper
 `scripts/unlighthouse_http_proxy.cjs`, the one Node file in `scripts/`, so the
 Unlighthouse CLI's own requests go through the guard as well.
 
-Extensions are opt-in add-ons that integrate external data sources. There are 11: 5 connect an MCP server (DataForSEO, Firecrawl, Banana, Ahrefs, PostHog) and 6 do not (SE Ranking, Profound, Bing Webmaster and Matomo use API keys; Unlighthouse and Shopify run locally). They live in `extensions/<name>/` and ship their own install / uninstall scripts.
+Extensions are opt-in add-ons that integrate external data sources. There are 12: 6 connect an MCP server (DataForSEO, Firecrawl, Banana, Ahrefs, PostHog, Unbrowse) and 6 do not (SE Ranking, Profound, Bing Webmaster and Matomo use API keys; Unlighthouse and Shopify run locally). They live in `extensions/<name>/` and ship their own install / uninstall scripts.
 
 ```
 extensions/
+├── unbrowse/                 # Local Unbrowse node for SERP text (no volume, difficulty, CPC, or backlinks)
+│   ├── README.md
+│   ├── install.sh
+│   ├── install.ps1
+│   ├── uninstall.sh
+│   ├── uninstall.ps1
+│   ├── unbrowse.env.example
+│   ├── skills/seo-unbrowse/SKILL.md
+│   ├── agents/seo-unbrowse.md
+│   ├── extensions/unbrowse/scripts/unbrowse_serp.py
+│   └── docs/UNBROWSE-SETUP.md
+│
 ├── dataforseo/               # DataForSEO MCP integration
 │   ├── README.md
 │   ├── install.sh
@@ -375,7 +389,8 @@ extensions/
 
 | Extension | Package (pinned) | What it adds |
 |-----------|------------------|--------------|
-| **DataForSEO** | `dataforseo-mcp-server@2.8.10` | Live SERP data, keyword research, backlinks, on-page analysis, business listings, AI visibility, LLM mention tracking |
+| **Unbrowse** | Local node, `unb mcp --agent first` | Google organic results, People Also Ask, AI Overview text, autocomplete, and Bing organic results. Does not measure search volume, keyword difficulty, CPC, or backlinks |
+| **DataForSEO** | `dataforseo-mcp-server@2.8.10` | Search volume, keyword difficulty, CPC, backlinks, on-page analysis, business listings, AI visibility, LLM mention tracking. SERP text prefers Unbrowse when that node is connected |
 | **Banana Image Gen** | `@ycse/nanobanana-mcp@1.1.1` | AI image generation for SEO assets via Gemini (OG images, hero images, product photos, infographics, batch) |
 | **Firecrawl** | `firecrawl-mcp@3.11.0` | Full-site crawling and URL discovery for audits |
 | **Ahrefs** | `@ahrefs/mcp@0.0.11` | Backlinks and organic keyword data via the official `@ahrefs/mcp` server |

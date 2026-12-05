@@ -12,7 +12,7 @@ content architecture rather than relying on keyword text similarity or stemming.
 ### Step 1: Collect SERP Data
 
 For each keyword in the candidate set, retrieve the top 10 organic results:
-- Use WebSearch or DataForSEO `serp_organic_live_advanced`
+- Prefer Unbrowse `/seo unbrowse serp` when that node is connected and `SEO_SERP_PROVIDER` is not `dataforseo`; otherwise DataForSEO `serp_organic_live_advanced`, then WebSearch
 - Extract only organic result URLs (ignore ads, featured snippets, PAA, knowledge panels)
 - Normalize URLs: strip protocol, trailing slash, and query parameters (except meaningful ones)
 - Store as a set of 10 URLs per keyword
@@ -96,9 +96,9 @@ Diagonal is always 10 (a keyword overlaps perfectly with itself).
 
 ## Data Source Priority
 
-1. **DataForSEO** (if available): Most reliable, consistent SERP data. Use
-   `serp_organic_live_advanced` with `location_code: 2840` (US) and `language_code: "en"`.
-2. **WebSearch** (fallback): Adequate for clustering but results may vary by session.
+1. **Unbrowse** (if the local node is connected and `SEO_SERP_PROVIDER` is not `dataforseo`): Google organic titles, urls, and snippets for the documented US English URL. It does not supply search volume, keyword difficulty, CPC, or backlinks; those stay "not measured" unless a later source measured them.
+2. **DataForSEO** (if Unbrowse is absent, failed, or the provider is pinned): `serp_organic_live_advanced` with `location_code: 2840` (US) and `language_code: "en"`. This is also the source for search volume and keyword difficulty.
+3. **WebSearch** (fallback): Adequate for clustering but results may vary by session.
    Run multiple searches for the same keyword and use the most common result set.
 
 ## Caching

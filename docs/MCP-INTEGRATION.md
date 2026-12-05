@@ -76,6 +76,7 @@ The MCP ecosystem for SEO has matured significantly. These are production-ready 
 | **Semrush** | `https://mcp.semrush.com/v1/mcp` | Official (remote) | Full API access via remote MCP endpoint. Domain analytics, keyword research, backlink data. |
 | **Google Search Console** | `mcp-server-gsc` | Community | By ahonn. Search performance, URL inspection, sitemaps. |
 | **PageSpeed Insights** | `mcp-server-pagespeed` | Community | By enemyrr. Lighthouse audits, CWV metrics, performance scoring. |
+| **Unbrowse** | `unb mcp --agent first` on `http://127.0.0.1:7788` | Local node | Google organic results, People Also Ask, AI Overview text, autocomplete, Bing organic results. No search volume, difficulty, CPC, or backlinks. Install: `./extensions/unbrowse/install.sh`. |
 | **DataForSEO** | `dataforseo-mcp-server` | Official extension | 9 modules, 79 tools, 23 commands. Install: `./extensions/dataforseo/install.sh`. See [extension docs](../extensions/dataforseo/README.md). |
 | **kwrds.ai** | kwrds MCP server | Community | Keyword research, search volume, difficulty scoring. |
 | **SEO Review Tools** | SEO Review Tools MCP | Community | Site auditing and on-page analysis API. |

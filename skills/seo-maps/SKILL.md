@@ -49,7 +49,7 @@ website-level checks.
 Before any analysis, detect the available capability tier:
 
 ### Tier 0 (Free)
-**Detection:** DataForSEO MCP tools NOT available.
+**Detection:** DataForSEO MCP tools NOT available. Unbrowse does not supply geo-grid ranks, GBP fields, or review counts. Leave those "not measured" on this tier. Do not invent a Share of Local Voice.
 **Capabilities:** Overpass API competitor discovery, Geoapify POI search, Nominatim geocoding, static GBP checklist, schema generation, cross-platform NAP guidance.
 **Load:** `${CLAUDE_PLUGIN_ROOT}/skills/seo/references/maps-free-apis.md`
 
