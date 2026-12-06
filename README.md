@@ -1,4 +1,7 @@
-<!--
+<!-- (Unbrowse-Only Fork)
+
+> **Unbrowse-only:** This fork removes Playwright and all paid third-party SEO/scraping extensions and APIs (DataForSEO, Firecrawl, Ahrefs, SE Ranking, Profound, Unlighthouse, Moz, Keywords Everywhere). Live Google SERP, autocomplete, rendered page fetching, BFS crawling, screenshots, visual DOM audits, and public web mention discovery all run through a local **Unbrowse** node (`UNBROWSE_NODE`, default `http://127.0.0.1:7788`, optional `UNBROWSE_AGENT_TOKEN`) via the vendored zero-dependency official `unbrowse` Python SDK (`scripts/unbrowse/`).
+
   Claude SEO (claude-seo): free, open-source SEO audit plugin for Claude Code by Agrici Daniel.
   Technical SEO, Core Web Vitals, E-E-A-T, Schema.org, AI search (GEO), local SEO, e-commerce and international SEO.
   29 sub-skills and 20 specialist agents. MIT licensed.

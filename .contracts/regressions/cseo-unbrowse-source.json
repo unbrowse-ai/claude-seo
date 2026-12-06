@@ -1,0 +1,17 @@
+{
+  "claim": "Playwright and paid SEO extensions/scripts removed; official unbrowse SDK vendored and all scripts compile",
+  "test": [
+    "python3.12",
+    ".contracts/regressions/check_unbrowse_only.py"
+  ],
+  "inputs": [
+    "scripts/**"
+  ],
+  "role": "source",
+  "against": "a82dabfd",
+  "qualified": {
+    "at": "2026-12-06T14:40:56.196835+00:00",
+    "by": "pre-work",
+    "exit": 1
+  }
+}
