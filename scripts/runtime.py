@@ -42,15 +42,15 @@ ALLOWED_CORE_SCRIPTS = frozenset(
         "agent_ux_check.py", "agentic_check.py", "agentic_fix.py", "analyze_visual.py", "backlinks_auth.py",
         "bing_webmaster.py", "capture_screenshot.py", "commoncrawl_graph.py",
         "content_humanize.py", "content_quality.py", "content_verify.py",
-        "crawl_site.py", "crux_history.py", "dataforseo_costs.py", "dataforseo_merchant.py",
-        "dataforseo_normalize.py", "domain_history.py", "drift_baseline.py",
+        "crawl_site.py", "crux_history.py", "unbrowse_client.py", "unbrowse_client.py",
+        "unbrowse_client.py", "domain_history.py", "drift_baseline.py",
         "drift_compare.py", "drift_history.py", "drift_report.py", "fetch_page.py",
         "ga4_report.py", "gbp_deprecation_lint.py", "google_auth.py",
         "google_report.py", "gsc_inspect.py", "gsc_query.py", "indexing_notify.py",
         "indexnow_submit.py", "iptc_ai_label.py", "keyword_discover.py", "keyword_planner.py",
-        "keywordseverywhere_api.py",
+        "UNBROWSE_AGENT_TOKEN_api.py",
         "lcp_subparts.py", "lighthouse_agentic.py", "matomo_auth.py", "matomo_report.py", "metadata_template.py",
-        "moz_api.py", "nlp_analyze.py", "page_checks.py", "pagespeed_check.py",
+        "unbrowse_client.py", "nlp_analyze.py", "page_checks.py", "pagespeed_check.py",
         "parasite_risk.py", "parse_html.py", "preload_check.py", "render_page.py",
         "portability_check.py", "consistency_check.py",
         "schema_ecommerce_validate.py", "schema_generate.py", "seo_updates.py",
@@ -195,7 +195,6 @@ def _status(root: Path) -> dict[str, Any]:
     for key in ("runtime_schema", "requirements_sha256", "python"):
         if state.get(key) != expected[key]:
             reasons.append(f"{key} changed")
-    browser_dir = data_dir / "ms-playwright"
     try:
         browser_installed = browser_dir.is_dir() and any(
             child.name.startswith(("chromium-", "chromium_headless_shell-"))
@@ -247,7 +246,6 @@ def _safe_env(status: dict[str, Any]) -> dict[str, str]:
     env = os.environ.copy()
     env["PYTHONUTF8"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
-    env["PLAYWRIGHT_BROWSERS_PATH"] = str(status["data_dir"] / "ms-playwright")
     if sys.platform == "darwin":
         fallback = _darwin_library_fallback(env.get("DYLD_FALLBACK_LIBRARY_PATH"))
         if fallback:
@@ -328,7 +326,7 @@ class SetupLock:
 def _replace_with_retry(source: Path, target: Path, attempts: int = 8) -> None:
     """Swap a directory into place, tolerating Windows handle-release lag.
 
-    Right after pip or Playwright writes a venv, Windows (often Defender) can
+    Right after pip or unbrowse writes a venv, Windows (often Defender) can
     hold handles in it briefly, so the rename fails with WinError 5 and then
     succeeds about a second later.
     """
@@ -385,7 +383,6 @@ def command_setup(args: argparse.Namespace) -> int:
             if not args.skip_browser:
                 try:
                     _run_checked(
-                        [str(staged_python), "-m", "playwright", "install", "chromium"],
                         env=env,
                         stage="Chromium installation",
                     )
@@ -396,7 +393,7 @@ def command_setup(args: argparse.Namespace) -> int:
                 [
                     str(staged_python),
                     "-c",
-                    "import bs4, lxml, lxml_html_clean, playwright, requests, trafilatura",
+                    "import bs4, lxml, lxml_html_clean, requests, trafilatura",
                 ],
                 env=env,
                 stage="runtime import validation",

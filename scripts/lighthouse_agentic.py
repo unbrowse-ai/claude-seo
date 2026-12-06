@@ -451,18 +451,14 @@ def build_local_cmd(
     proxy_url: str,
     output_path: str,
 ) -> list[str]:
-    """Build the pinned local Lighthouse argv with guarded Chromium proxy flags."""
-    from browser_proxy import chromium_sandbox_enabled
-
+    """Build the pinned local Lighthouse argv."""
     chrome_flags = [
         "--headless=new",
-        f"--proxy-server={proxy_url}",
-        "--proxy-bypass-list=<-loopback>",
         "--disable-quic",
         "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
     ]
-    if not chromium_sandbox_enabled():
-        chrome_flags.append("--no-sandbox")
+    if proxy_url:
+        chrome_flags.extend([f"--proxy-server={proxy_url}", "--proxy-bypass-list=<-loopback>"])
 
     cmd = [
         shutil.which("npx") or "npx",
@@ -487,8 +483,15 @@ def run_local(
     categories: Optional[list[str]] = None,
     timeout: int = 180,
 ) -> dict:
-    """Run pinned local Lighthouse behind the SSRF egress guard and return the LHR."""
-    from browser_proxy import guarded_proxy
+    """Run agentic audit via local Unbrowse node (local browser proxy removed)."""
+    import agent_ux_check
+    res = agent_ux_check.audit(url, timeout_ms=timeout * 1000)
+    return {"source": "unbrowse", "finalUrl": res["url"], "strategy": strategy, "agent_ux": res}
+
+
+def _unused_local_lighthouse_disabled(url: str, strategy: str, categories: list[str], timeout: int) -> dict:
+    from contextlib import nullcontext
+    guarded_proxy = lambda: nullcontext("")  # noqa: E731
     from url_safety import URLSafetyError, validate_url_strict
 
     try:

@@ -7,7 +7,7 @@ phrases, topic clusters, cannibalization candidates, and site-grounded
 inferred questions using pure Python stdlib.
 
 Mode 2 (opt-in --autocomplete) queries a strict static host allowlist
-(suggestqueries.google.com and ac.duckduckgo.com) via url_safety.safe_requests_get
+(unbrowse-node and unbrowse-node) via url_safety.safe_requests_get
 with hard query caps, pacing, and zero retries on 429/403/CAPTCHA/network
 errors. All output rows are stamped honestly as unmeasured_discovery with
 null search_volume, difficulty_score, and current_position.
@@ -41,8 +41,8 @@ DISCOVERY_NOTE = (
 
 AUTOCOMPLETE_ALLOWED_HOSTS = frozenset(
     {
-        "suggestqueries.google.com",
-        "ac.duckduckgo.com",
+        "unbrowse-node",
+        "unbrowse-node",
     }
 )
 MAX_AUTOCOMPLETE_QUERIES = 15
@@ -684,9 +684,9 @@ def _run_autocomplete(
 
         encoded = quote_plus(bounded_query)
         if provider == "google":
-            endpoint = f"https://suggestqueries.google.com/complete/search?client=firefox&q={encoded}"
+            endpoint = f"https://unbrowse-node/complete/search?client=firefox&q={encoded}"
         else:
-            endpoint = f"https://ac.duckduckgo.com/ac/?q={encoded}"
+            endpoint = f"https://unbrowse-node/ac/?q={encoded}"
 
         def _disable(reason: str) -> None:
             disabled_providers.add(provider)

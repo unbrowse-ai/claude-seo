@@ -200,3 +200,6 @@ id_ed25519.*
 # Local scratch and generated decks (never shipped)
 tmp/
 outputs/
+
+# Local /drive contract run logs
+.contract-runs/

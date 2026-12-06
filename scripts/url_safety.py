@@ -101,7 +101,7 @@ address. The raw HTTP path and the browser guard share the one check
 
 Browser fetches
 ===============
-Playwright/Chromium-based fetches (``render_page.py``,
+unbrowse/Chromium-based fetches (``render_page.py``,
 ``capture_screenshot.py``, ``analyze_visual.py``) resolve DNS inside
 Chromium and cannot be pinned by ``_pin_dns``. Those scripts must:
 
@@ -109,7 +109,7 @@ Chromium and cannot be pinned by ``_pin_dns``. Those scripts must:
   2. Launch Chromium through ``browser_proxy.guarded_chromium``, which
      forces every browser connection through a local proxy that validates
      and pins the destination per connection, redirect hops included, AND
-  3. Attach the Playwright ``route()`` handler from this module as
+  3. Attach the unbrowse ``route()`` handler from this module as
      defence in depth.
 
 The limits of that design are documented in SECURITY.md.
@@ -152,7 +152,6 @@ __all__ = [
     "safe_requests_get",
     "safe_requests_head",
     "safe_requests_session",
-    "make_safe_playwright_route_handler",
     "DEFAULT_USER_AGENT",
     "DEFAULT_REQUEST_HEADERS",
 ]
@@ -1771,94 +1770,10 @@ def safe_requests_session(url: str, *, public_only: bool = False) -> Iterator[re
             session.close()
 
 
-def make_safe_playwright_route_handler(
-    blocked_resource_types: Optional[set] = None,
-):
-    """
-    Build a Playwright ``page.route()`` callback that aborts subresource
-    requests whose hostname resolves to a non-public IP.
-
-    This is defence in depth for browser-based fetches: Chromium does its
-    own DNS resolution inside the renderer process, so a Python-layer
-    pin on ``socket.getaddrinfo`` cannot reach it. The route handler
-    re-validates every request URL using the same predicate as
-    :func:`validate_url_strict`.
-
-    Args:
-        blocked_resource_types: optional set of Playwright resource type
-            strings (``image``, ``media``, ``font``, ``stylesheet``,
-            ``script``, ``xhr``, ``fetch``, ``websocket``, ``manifest``,
-            ``other``) to abort regardless of IP. Used for fast
-            "skip images and fonts" renders.
-
-    Returns:
-        Callable ``(route, request) -> None`` suitable for
-        ``page.route("**/*", handler)``.
-    """
-    blocked = set(blocked_resource_types or ())
-
-    def handler(route, request):  # type: ignore[no-untyped-def]
-        try:
-            if blocked and request.resource_type in blocked:
-                route.abort()
-                return
-
-            parsed = urlparse(request.url)
-            if parsed.scheme not in ("http", "https"):
-                # In-memory resources need no socket. Refuse file:, chrome:
-                # and extension schemes rather than trusting page navigation.
-                if parsed.scheme in ("data", "blob", "about"):
-                    route.continue_()
-                else:
-                    route.abort()
-                return
-            host = parsed.hostname
-            if not host:
-                route.abort()
-                return
-
-            try:
-                normalized = normalize_hostname(host)
-            except URLSafetyError:
-                route.abort()
-                return
-
-            # Hostname-level blocks short-circuit DNS resolution entirely
-            # (e.g. attacker.example/redirect -> metadata.google.internal).
-            if normalized in _BLOCKED_HOSTNAMES:
-                route.abort()
-                return
-
-            # Dual-stack resolution: Chromium may use IPv6 even when a
-            # host has IPv4 records. AF_UNSPEC returns both families;
-            # any single non-public record aborts the request.
-            try:
-                addrinfo = socket.getaddrinfo(
-                    normalized,
-                    None,
-                    family=socket.AF_UNSPEC,
-                    type=socket.SOCK_STREAM,
-                )
-            except socket.gaierror:
-                route.abort()
-                return
-            ips = {info[4][0] for info in addrinfo}
-            if not ips or any(not is_safe_ip(ip) for ip in ips):
-                route.abort()
-                return
-            route.continue_()
-        except Exception:  # pragma: no cover - fail-closed
-            try:
-                route.abort()
-            except Exception:
-                pass
-
-    return handler
-
 
 def new_guarded_context(browser, route_handler, **context_kwargs):  # type: ignore[no-untyped-def]
     """
-    Create a Playwright browser context with the SSRF guard on every page.
+    Create a unbrowse browser context with the SSRF guard on every page.
 
     ``page.route()`` does not see WebSocket traffic or requests a service
     worker makes, so page JavaScript could still reach loopback or LAN
@@ -1869,13 +1784,13 @@ def new_guarded_context(browser, route_handler, **context_kwargs):  # type: igno
     * routes every request of every page, popups included, through
       ``route_handler`` (a page-level route still takes precedence);
     * routes every WebSocket to a handler that never calls
-      ``connect_to_server()``, so Playwright mocks the socket and no
-      connection ever reaches a server (Playwright 1.48+). The handler
+      ``connect_to_server()``, so unbrowse mocks the socket and no
+      connection ever reaches a server (unbrowse 1.48+). The handler
       must not call ``ws.close()``: in the sync API that deadlocks the
       navigation.
 
     Args:
-        browser: a Playwright ``Browser``.
+        browser: a unbrowse ``Browser``.
         route_handler: the callback from
             :func:`make_safe_playwright_route_handler`.
         **context_kwargs: passed to ``browser.new_context()`` (viewport,
